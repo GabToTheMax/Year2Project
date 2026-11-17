@@ -74,7 +74,6 @@ namespace GabStuff.Scripts
             CurrentlyGrabbing = true;
             GrabbedObject = new(hitObject);
 
-            // TODO what if the player has mulitple colliders
             if (PortalManager.Instance.Portalled.Keys.Contains(GrabbedObject.GameObject))
             {
                 foreach (Collider c in GrabbedObject.Colliders)
