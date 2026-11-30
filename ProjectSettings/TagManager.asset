@@ -8,6 +8,7 @@ TagManager:
   - spirit
   - mirror
   - portal
+  - portalled
   layers:
   - Default
   - TransparentFX

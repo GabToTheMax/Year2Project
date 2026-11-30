@@ -18,7 +18,7 @@ namespace GabStuff.Scripts
 
         private void OnTriggerEnter(Collider other)
         {
-            if (other.GetComponent<Teleportable>() && !_portalled.ContainsKey(other.gameObject))
+            if (!_portalled.ContainsKey(other.gameObject))
             {
                 _portalled.Add(other.gameObject, new PortalledObject(other.gameObject));
                 print("The portalled object has been fully setup");

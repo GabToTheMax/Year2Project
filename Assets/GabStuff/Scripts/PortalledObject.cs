@@ -23,6 +23,7 @@ namespace GabStuff.Scripts
         public PortalledObject(GameObject og)
         {
             OriginalGameObject = og;
+            og.tag = GameManager.Instance.GetGameSettings().PortalledTag;
             OriginalCollider = og.GetComponent<MeshCollider>();
             OriginalCollisionMesh = OriginalCollider.sharedMesh;
             
@@ -100,7 +101,7 @@ namespace GabStuff.Scripts
                 z = Mathf.Pow(v.z,-1),
             };
         }
-        
+
         public void Slice(Portal p)
         {
             Mesh scaledMesh = PortalManager.ScaleMesh(OriginalCollisionMesh, OriginalGameObject.transform.localScale); 
@@ -123,6 +124,7 @@ namespace GabStuff.Scripts
         
         public void Cleanup()
         {
+            OriginalGameObject.tag = null;
             Object.Destroy(SpiritSideCollider);
             Object.Destroy(WorldSideCollider);
             foreach (GameObject go in GameManager.Instance.GetEveryObject())

@@ -19,3 +19,4 @@ MonoBehaviour:
   spiritTag: spirit
   mirrorTag: mirror
   portalTag: portal
+  portalledTag: portalled

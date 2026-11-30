@@ -20,6 +20,7 @@ namespace GabStuff.Scripts.Singletons
     {
         public readonly PortalScript Script;
         public readonly PortalTeleportationScript TeleportationScript;
+        public readonly PortalCollisionScript CollisionScript;
         public readonly GameObject GameObject;
         public readonly Camera Camera;
         public readonly Material Material;
@@ -38,6 +39,7 @@ namespace GabStuff.Scripts.Singletons
             Mesh = GameObject.GetComponentInChildren<MeshFilter>().mesh;
             SpiritRealm = GameObject.GetComponent<SpiritRealm>();
             TeleportationScript = GameObject.GetComponent<PortalTeleportationScript>();
+            CollisionScript = GameObject.GetComponent<PortalCollisionScript>();
         }
     }
     
