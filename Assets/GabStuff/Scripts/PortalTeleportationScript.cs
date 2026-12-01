@@ -1,11 +1,12 @@
+using GabStuff.Scripts.ScriptableObjects;
+using GabStuff.Scripts.Singletons;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using GabStuff.Scripts.ScriptableObjects;
-using GabStuff.Scripts.Singletons;
 using Unity.Mathematics;
 using Unity.VisualScripting;
 using Unity.XR.CoreUtils;
+using UnityEditor.PackageManager;
 using UnityEngine;
 
 namespace GabStuff.Scripts
@@ -54,7 +55,8 @@ namespace GabStuff.Scripts
                         other.gameObject.GetComponent<MeshRenderer>().material = new Material(_gameSettings.BehindPortal2Shader);
                         break;
                     default:
-                        throw new Exception("Portal with incorrect index");
+                        Debug.LogError("Portal with incorrect index");
+                        break;
                 }
                 
                 mirrorMaterial.CopyPropertiesFromMaterial(originalMaterialCopy);
@@ -64,6 +66,7 @@ namespace GabStuff.Scripts
                 _mirrors.Add(other.gameObject, new MirrorObject(other.GameObject(), mirrorMaterial));
                 _mirrors[other.gameObject].OriginalMaterial = originalMaterialCopy;
                 _mirrors[other.gameObject].SetMirrorScale(other.gameObject.transform.localScale);
+                _mirrors[other.gameObject].SetMirrorPosition(_otherPortalToMirror, _otherPortal);
             }
         }
 

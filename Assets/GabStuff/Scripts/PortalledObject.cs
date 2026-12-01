@@ -124,7 +124,7 @@ namespace GabStuff.Scripts
         
         public void Cleanup()
         {
-            OriginalGameObject.tag = null;
+            OriginalGameObject.tag = GameManager.Instance.GetGameSettings().UntaggedTag;
             Object.Destroy(SpiritSideCollider);
             Object.Destroy(WorldSideCollider);
             foreach (GameObject go in GameManager.Instance.GetEveryObject())

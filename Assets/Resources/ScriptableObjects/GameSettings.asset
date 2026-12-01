@@ -20,3 +20,4 @@ MonoBehaviour:
   mirrorTag: mirror
   portalTag: portal
   portalledTag: portalled
+  untaggedTag: Untagged

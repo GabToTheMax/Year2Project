@@ -30,5 +30,8 @@ namespace GabStuff.Scripts.ScriptableObjects
 
         [SerializeField] private string portalledTag;
         public string PortalledTag => portalledTag;
+
+        [SerializeField] private string untaggedTag;
+        public string UntaggedTag => untaggedTag;
     }
 }
